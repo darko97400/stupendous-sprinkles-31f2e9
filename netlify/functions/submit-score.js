@@ -69,7 +69,7 @@ exports.handler = async function(event) {
   }
 
   const metaUserId = String(payload.metaUserId || '').trim();
-  if (!metaUserId || metaUserId.length < 3 || metaUserId.length > 80) {
+  if (!metaUserId || metaUserId.length < 3 || metaUserId.length > 80 || metaUserId.startsWith('steam:')) {
     return json(400, { ok: false, error: 'Invalid metaUserId' });
   }
 
