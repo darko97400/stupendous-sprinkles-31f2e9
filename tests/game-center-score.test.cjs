@@ -17,7 +17,8 @@ function signedPayload(fields = {}, bundle = 'com.xfxstudio.projectsios') {
   };
   const timestamp = Buffer.alloc(8);
   timestamp.writeBigUInt64BE(BigInt(payload.timestamp));
-  const salt = randomBytes(16);
+  // GameKit compatibility includes its four-byte salt.
+  const salt = randomBytes(4);
   payload.salt = salt.toString('base64');
   payload.signature = sign('RSA-SHA256', Buffer.concat([
     Buffer.from(payload.teamPlayerId), Buffer.from(bundle), timestamp, salt

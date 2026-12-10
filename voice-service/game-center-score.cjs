@@ -31,7 +31,7 @@ function decode(value, min, max) {
 function validIdentity({ teamPlayerId, publicKeyUrl, signature, salt, timestamp }) {
   return typeof teamPlayerId === 'string' && teamPlayerId.length >= 3 && teamPlayerId.length <= 256 &&
     !/[\p{C}\s]/u.test(teamPlayerId) && typeof timestamp === 'string' && /^\d{13}$/.test(timestamp) &&
-    Boolean(safeKeyUrl(publicKeyUrl) && decode(signature, 128, 1024) && decode(salt, 8, 128));
+    Boolean(safeKeyUrl(publicKeyUrl) && decode(signature, 128, 1024) && decode(salt, 4, 128));
 }
 
 function isCurrent(cert, now) {
@@ -96,7 +96,7 @@ function createGameCenterAuthenticate({ loadSigningKey = createSigningKeyLoader(
     time.writeBigUInt64BE(BigInt(request.timestamp));
     const signed = Buffer.concat([
       Buffer.from(request.teamPlayerId, 'utf8'), Buffer.from(BUNDLE, 'utf8'),
-      time, decode(request.salt, 8, 128)
+      time, decode(request.salt, 4, 128)
     ]);
     if (!verify('RSA-SHA256', signed, key, decode(request.signature, 128, 1024))) return null;
     return createHash('sha256').update(request.teamPlayerId).digest('hex');
